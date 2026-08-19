@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Mecánica Express</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Carga de Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados -->
+    <style>
+        :root {
+            --gt-blue: #4997D0;
+            --gt-blue-dark: #1D4ED8;
+            --gt-gold: #F59E0B;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(rgba(73, 151, 208, 0.12) 1px, transparent 1px),
+                radial-gradient(rgba(15, 23, 42, 0.9) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Contenedor principal de la tarjeta */
+        .card-container {
+            width: 100%;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (min-width: 450px) {
+            .card-container {
+                max-width: 420px;
+                margin: 2rem auto;
+                min-height: calc(100vh - 4rem);
+                border-radius: 28px;
+                overflow: hidden;
+                border: 1px solid rgba(73, 151, 208, 0.2);
+            }
+        }
+
+        /* Nuevo Banner Automotriz Dinámico */
+        .main-bg {
+            background-image: 
+                linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.95) 100%),
+                linear-gradient(135deg, rgba(73, 151, 208, 0.4) 0%, transparent 60%),
+                url('https://i.postimg.cc/D8X0M1md/Banner1.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Textura fibra de carbono sutil en el banner */
+        .main-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+            pointer-events: none;
+        }
+
+        /* Accent franja bandera de Guatemala */
+        .gt-flag-bar {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, #4997D0 33%, #ffffff 33%, #ffffff 66%, #4997D0 66%);
+        }
+
+        /* Animación suave para engranajes */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 10s linear infinite;
+        }
+
+        /* Sección de contenido principal */
+        .content-section {
+            background: linear-gradient(180deg, #0f172a 0%, #080c14 100%);
+            margin-top: -45px;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+            position: relative;
+            padding-bottom: 2.5rem;
+            flex-grow: 1;
+            border-top: 3px solid rgba(73, 151, 208, 0.8);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Contenedor del nuevo Logo */
+        .profile-container {
+            position: relative;
+            width: 135px;
+            height: 135px;
+            margin-top: -85px;
+        }
+
+        /* Nuevo diseño de Logo Vectorial en Relieve Metallic / Nitro */
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            border: 3px solid #4997D0;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(73, 151, 208, 0.35);
+            background: linear-gradient(145deg, #1e293b, #090d16);
+            padding: 5px;
+        }
+
+        /* Ícono de verificación */
+        .verification-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background-color: #4997D0;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2.5px solid #0f172a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Estilo general para los botones principales */
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Footer */
+        .footer-banner {
+            background-color: #05080e;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="card-container">
+        <!-- BARRA FRONTERA BANDERA DE GUATEMALA -->
+        <div class="gt-flag-bar"></div>
+
+        <!-- SECCIÓN DE IMAGEN SUPERIOR / BANNER AUTOMOTRIZ NUEVO -->
+        <div class="main-bg flex items-start justify-between p-4">
+            <!-- Insignia de Taller Especializado sobre Banner -->
+            <div class="bg-slate-950/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-sky-400/40 flex items-center gap-2 text-sky-400 text-xs font-extrabold tracking-wider uppercase shadow-xl">
+                <i class="fas fa-cogs text-amber-400 text-sm animate-spin-slow"></i>
+                <span>Centro Automotriz</span>
+            </div>
+            <div class="text-sky-300/30 text-3xl">
+                <i class="fas fa-gauge-high"></i>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE CONTENIDO PRINCIPAL -->
+        <div class="content-section">
+            <div class="flex flex-col items-center px-6 text-center">
+                
+                <!-- LOGO EMBLEMÁTICO DE MECÁNICA EXPRESS (MONKEY WRENCH PERFECTAMENTE CENTRADA) -->
+                <div class="profile-container">
+                    <div class="profile-pic relative overflow-hidden flex items-center justify-center">
+                        <!-- SVG Logo con Monkey Wrench centrada en coordenadas (60,60) -->
+                        <svg class="w-full h-full p-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="logoBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="100%" stop-color="#090d16"/>
+                                </radialGradient>
+                                <linearGradient id="wrenchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="50%" stop-color="#0284C7"/>
+                                    <stop offset="100%" stop-color="#0369A1"/>
+                                </linearGradient>
+                                <linearGradient id="accentGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FCD34D"/>
+                                    <stop offset="100%" stop-color="#F59E0B"/>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Fondo circular con borde definido -->
+                            <circle cx="60" cy="60" r="54" fill="url(#logoBg)"/>
+                            <circle cx="60" cy="60" r="51" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 2" opacity="0.7"/>
+                            <circle cx="60" cy="60" r="45" stroke="#1e293b" stroke-width="1.5"/>
+                            
+                            <!-- Llave de tubo / Monkey Wrench centrada con punto de pivote exacto en (60, 60) -->
+                            <g transform="translate(60, 60) rotate(-40)">
+                                <!-- Mango principal / Handle -->
+                                <path d="M -4,1 L -4,31 C -4,34 -2,36 1,36 C 4,36 6,34 6,31 L 6,1 Z" fill="url(#wrenchGrad)"/>
+                                <!-- Ojal del mango -->
+                                <circle cx="1" cy="28" r="3" fill="#090d16" stroke="#0284C7" stroke-width="0.8"/>
+                                
+                                <!-- Cabeza base de la llave / Collar -->
+                                <path d="M -8,-14 L 10,-14 C 11.5,-14 12.5,-12.5 12.5,-11 L 12.5,-2 C 12.5,-0.5 11.5,1 10,1 L -8,1 C -9.5,1 -10.5,-0.5 -10.5,-2 L -10.5,-11 C -10.5,-12.5 -9.5,-14 -8,-14 Z" fill="url(#wrenchGrad)"/>
+                                
+                                <!-- Tuerca dorada de ajuste (Knurled Nut) -->
+                                <rect x="-6" y="-4" width="14" height="7" rx="1.5" fill="url(#accentGold)"/>
+                                <line x1="-3" y1="-4" x2="-3" y2="3" stroke="#78350F" stroke-width="0.8"/>
+                                <line x1="1" y1="-4" x2="1" y2="3" stroke="#78350F" stroke-width="0.8"/>
+                                <line x1="5" y1="-4" x2="5" y2="3" stroke="#78350F" stroke-width="0.8"/>
+
+                                <!-- Mordaza / Mandíbula Superior (Hook Jaw) -->
+                                <path d="M 3,-14 L 8,-14 L 8,-32 C 8,-34.5 6,-36 3,-36 L -9,-36 C -11.5,-36 -13,-34 -13,-31.5 L -13,-23.5 C -13,-22 -11.5,-21 -10,-21 L 3,-21 Z" fill="url(#wrenchGrad)"/>
+                                
+                                <!-- Dientes de agarre de las mandíbulas -->
+                                <line x1="-9" y1="-21" x2="-9" y2="-19" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="-6" y1="-21" x2="-6" y2="-19" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="-3" y1="-21" x2="-3" y2="-19" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="0" y1="-21" x2="0" y2="-19" stroke="url(#accentGold)" stroke-width="1.2"/>
+
+                                <line x1="-9" y1="-14" x2="-9" y2="-12" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="-6" y1="-14" x2="-6" y2="-12" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="-3" y1="-14" x2="-3" y2="-12" stroke="url(#accentGold)" stroke-width="1.2"/>
+                                <line x1="0" y1="-14" x2="0" y2="-12" stroke="url(#accentGold)" stroke-width="1.2"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="verification-badge">
+                        <i class="fas fa-check text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Nombre y Título -->
+                <h1 class="text-3xl font-black text-white mt-3.5 tracking-tight drop-shadow-md">Mecánica Express</h1>
+                <p class="text-xs font-bold uppercase tracking-widest text-[#4997D0] mt-1 bg-sky-950/60 px-3 py-1 rounded-full border border-sky-500/20">Servicio Automotriz Especializado</p>
+                <p class="text-xs text-slate-300 italic mt-2.5 font-medium tracking-wide">"El Mejor Servicio Para Su Vehículo"</p>
+
+                <!-- Destacado Promocional: REVISIÓN GRATIS (Enlace a WhatsApp) -->
+                <a href="https://wa.me/50247153288?text=Hola%20Mecanica%20Express,%20quisiera%20más%20información%20sobre%20la%20REVISIÓN%20GRATIS" target="_blank" class="mt-4 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-xs px-5 py-2.5 rounded-full shadow-lg uppercase tracking-wider flex items-center justify-center gap-2 border border-emerald-300/40 animate-pulse hover:scale-105 transition-all cursor-pointer">
+                    <i class="fas fa-gift text-amber-300 text-sm"></i>
+                    <span>¡REVISIÓN GRATIS!</span>
+                    <i class="fab fa-whatsapp text-sm ml-1 text-emerald-200"></i>
+                </a>
+
+                <!-- Badges de Servicios Especializados -->
+                <div class="flex flex-wrap justify-center gap-2 mt-4 max-w-xs">
+                    <span class="bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="fas fa-cog text-[#4997D0]"></i> Clutches
+                    </span>
+                    <span class="bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="fas fa-stop-circle text-[#4997D0]"></i> Frenos
+                    </span>
+                    <span class="bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="fas fa-wind text-[#4997D0]"></i> Escapes
+                    </span>
+                    <span class="bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="fas fa-wrench text-[#4997D0]"></i> Mecánica General
+                    </span>
+                </div>
+
+                <!-- Tarjeta de Info Directa (Ubicación y Horario) -->
+                <div class="w-full bg-slate-800/80 border border-slate-700/60 rounded-2xl p-4 mt-6 text-left text-xs text-gray-300 space-y-3 shadow-inner">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt text-[#4997D0] text-base mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <span class="block font-semibold text-white">Ubicación:</span>
+                            <span>6ª Avenida 13-15, Boulevard Sur, Ciudad San Cristóbal, Zona 8 de Mixco, Guatemala.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 border-t border-slate-700/60 pt-2.5">
+                        <i class="far fa-clock text-[#4997D0] text-sm flex-shrink-0"></i>
+                        <div>
+                            <span class="block font-semibold text-white">Horario:</span>
+                            <span>Lunes a Sábado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTÓN PRINCIPAL DE CONTACTO -->
+                <div class="flex flex-col gap-4 w-full max-w-xs mx-auto mt-6">
+                    <!-- Botón WhatsApp -->
+                    <a href="https://wa.me/50247153288?text=Hola%20Mecanica%20Express,%20necesito%20información%20sobre%20sus%20servicios" target="_blank" class="btn-whatsapp flex items-center justify-center gap-3 font-extrabold py-3.5 px-6 rounded-full text-base tracking-wide uppercase">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BANNER INFERIOR -->
+        <div class="footer-banner text-center py-4 px-4 text-xs font-medium">
+            <p class="flex items-center justify-center gap-2 text-gray-400">
+                <span>🇬🇹</span> <span>Mecánica Express • San Cristóbal, Guatemala</span>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
